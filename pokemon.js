@@ -27,7 +27,11 @@ async function getGen1Pokemon() {
   }
 }
 
-
+function escapeHtml(s) {
+  return String(s).replace(/[&<>\"']/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+  ));
+}
 
 async function renderPokemons(event) {
   event.preventDefault();
@@ -51,7 +55,7 @@ async function renderPokemons(event) {
       <div class="name">${escapeHtml(pokemon.name)}</div>
       <div class="id">#${String(pokemon.id).padStart(3, '0')}</div>
       <div class="types">
-        ${pokemon.types.map(t => `<div class="type">${t}</div>`).join('')}
+        ${pokemon.types.map(t => `<div class="type">${escapeHtml(t)}</div>`).join('')}
       </div>
     `;
     gridEl.appendChild(div);
